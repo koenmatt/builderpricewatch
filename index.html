@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Builder Price Watch — AI app-builder pricing, tracked weekly</title>
+<meta name="description" content="A weekly digest of pricing changes across v0, Bolt, Lovable, Replit, Cursor, Windsurf and 8+ other AI app builders. What changed, what it means, who's bluffing.">
+<meta property="og:title" content="Builder Price Watch">
+<meta property="og:description" content="AI app-builder pricing, tracked weekly. What changed and what it means.">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --text: #1a1a1a;
+    --text-muted: #666;
+    --bg: #fafaf9;
+    --bg-card: #fff;
+    --border: #e5e5e5;
+    --accent: #0969da;
+    --accent-hover: #0550ae;
+    --hi: #fef3c7;
+    --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--text);
+    background: var(--bg);
+    margin: 0;
+    padding: 0;
+  }
+  .container { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(180deg, #fff 0%, var(--bg) 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 56px 0 40px;
+  }
+  .hero h1 {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0 0 12px;
+    line-height: 1.15;
+  }
+  .hero .tagline {
+    font-size: 19px;
+    color: var(--text-muted);
+    margin: 0 0 28px;
+  }
+  .hero .pitch {
+    font-size: 16px;
+    margin: 0 0 28px;
+    max-width: 580px;
+  }
+  .hero .pitch strong { background: var(--hi); padding: 0 3px; }
+
+  /* CTA */
+  .cta {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    transition: background 0.15s;
+  }
+  .cta:hover { background: var(--accent-hover); }
+  .cta-sub {
+    display: block;
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .cta-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin: 48px 0;
+    text-align: center;
+  }
+  .cta-box h3 { margin: 0 0 8px; font-size: 20px; }
+  .cta-box p { margin: 0 0 20px; color: var(--text-muted); font-size: 15px; }
+
+  /* Issue content */
+  .issue {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 40px;
+    margin: 40px 0;
+  }
+  .issue-label {
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-bottom: -8px;
+  }
+  .issue h1 {
+    font-size: 28px;
+    margin: 16px 0 8px;
+    letter-spacing: -0.01em;
+  }
+  .issue h2 {
+    font-size: 22px;
+    margin: 36px 0 12px;
+    letter-spacing: -0.01em;
+  }
+  .issue h3 {
+    font-size: 18px;
+    margin: 28px 0 8px;
+  }
+  .issue p, .issue li { margin: 0 0 12px; }
+  .issue ul { padding-left: 24px; margin: 0 0 16px; }
+  .issue hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 32px 0;
+  }
+  .issue blockquote {
+    border-left: 3px solid var(--accent);
+    margin: 16px 0;
+    padding: 4px 0 4px 16px;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+  .issue em { color: var(--text-muted); }
+  .issue strong { color: var(--text); }
+  .issue a { color: var(--accent); }
+
+  /* Tables */
+  .issue table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 16px 0 24px;
+    font-size: 14px;
+  }
+  .issue th, .issue td {
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .issue th {
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    border-bottom: 2px solid var(--border);
+  }
+  .issue tr:last-child td { border-bottom: none; }
+  .issue del { color: #999; }
+
+  /* Footer */
+  .footer {
+    padding: 40px 0 60px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+  .footer a { color: var(--text-muted); }
+
+  /* Mobile */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .hero { padding: 40px 0 32px; }
+    .hero h1 { font-size: 28px; }
+    .hero .tagline { font-size: 17px; }
+    .issue { padding: 24px 20px; border-radius: 8px; }
+    .issue h1 { font-size: 24px; }
+    .issue h2 { font-size: 19px; }
+    .issue table { font-size: 12px; }
+    .issue th, .issue td { padding: 6px 8px; }
+    .cta-box { padding: 24px 20px; }
+  }
+  @media (max-width: 480px) {
+    .issue table { display: block; overflow-x: auto; white-space: nowrap; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <h1>Builder Price Watch</h1>
+    <p class="tagline">AI app-builder pricing, tracked weekly.</p>
+    <p class="pitch">
+      v0, Bolt, Lovable, Replit, Cursor, Windsurf, and 8 more — scraped every week,
+      diffed, and interpreted. <strong>What changed, what it means, who's bluffing.</strong>
+      No 260-tool dashboard. One vertical, watched closely.
+    </p>
+    <a class="cta" href="mailto:mkoen@anthropic.com?subject=Subscribe%20to%20Builder%20Price%20Watch&body=I%20want%20in.">Get it in your inbox →</a>
+    <span class="cta-sub">$39/mo · first issue free · cancel anytime</span>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="issue">
+    <div class="issue-label">↓ This is what you get. Full issue, no paywall.</div>
+    <h1>Builder Price Watch — Issue #0</h1>
+<p><em>The AI app-builder pricing landscape, tracked weekly. This is the baseline issue.</em></p>
+<p><strong>Coverage:</strong> 14 tools · 8 with clean data · 2 rebrands discovered · snapshot 2026-04-02</p>
+<hr>
+<h2>TL;DR</h2>
+<ul>
+<li><strong>Everyone converged on $20.</strong> Cursor Pro, Windsurf Pro, and Replit Core (discounted) all sit at exactly $20/mo for solo devs. Bolt and Lovable are at $25. The anchor is set.</li>
+<li><strong>The ceiling is $200.</strong> Cursor Ultra and Windsurf Max both land at $200/mo. Neither blinks.</li>
+<li><strong>Softgen is picking a fight.</strong> $33/<em>year</em> + pay-as-you-go, with marketing copy that explicitly calls out &quot;$20-200/mo subscriptions.&quot; That&#39;s a direct shot at the two bullets above.</li>
+<li><strong>Lovable priced per-workspace, not per-seat.</strong> &quot;$25/mo shared across unlimited users&quot; is quietly the most aggressive team pricing in the category.</li>
+<li><strong>Two silent rebrands:</strong> Databutton → <strong>Riff</strong> (riff.ai), Srcbook → <strong>Mocha</strong> (getmocha.com). Both redirect at the DNS level, no announcement needed on the pricing page.</li>
+<li><strong>Replit is running a promo:</strong> Core shows $25 crossed out → $20 (20% off), Pro shows $100 → $95 (5% off). Both annual-billed.</li>
+</ul>
+<hr>
+<h2>The grid</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Free tier</th>
+<th>Solo</th>
+<th>Team</th>
+<th>Power</th>
+<th>Billing unit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>v0</strong> (Vercel)</td>
+<td>$0 + $5 credits</td>
+<td>—</td>
+<td>$30/user/mo</td>
+<td>$100/user/mo</td>
+<td>Token-metered (transparent)</td>
+</tr>
+<tr>
+<td><strong>Bolt.new</strong></td>
+<td>$0, 300K tok/day</td>
+<td>$25/mo</td>
+<td>$30/user/mo</td>
+<td>—</td>
+<td>Tokens (10M/mo on Pro)</td>
+</tr>
+<tr>
+<td><strong>Lovable</strong></td>
+<td>Yes</td>
+<td>$25/mo*</td>
+<td>$50/mo*</td>
+<td>—</td>
+<td>Credits (100/mo)</td>
+</tr>
+<tr>
+<td><strong>Replit</strong></td>
+<td>Yes</td>
+<td>$20/mo <del>$25</del></td>
+<td>—</td>
+<td>$95/mo <del>$100</del></td>
+<td>$-denominated credits</td>
+</tr>
+<tr>
+<td><strong>Cursor</strong></td>
+<td>Hobby (limited)</td>
+<td>$20/mo</td>
+<td>$40/user/mo</td>
+<td>$60 Pro+ / $200 Ultra</td>
+<td>Usage multiplier</td>
+</tr>
+<tr>
+<td><strong>Windsurf</strong></td>
+<td>$0, &quot;Light&quot;</td>
+<td>$20/mo</td>
+<td>$40/user/mo</td>
+<td>$200/mo</td>
+<td>&quot;At API price&quot; pass-through</td>
+</tr>
+<tr>
+<td><strong>Base44</strong></td>
+<td>$0, 25 msg</td>
+<td>$16/mo</td>
+<td>$40/mo</td>
+<td>$80 / $160</td>
+<td>Message credits</td>
+</tr>
+<tr>
+<td><strong>Softgen</strong></td>
+<td>—</td>
+<td><strong>$33/yr</strong></td>
+<td>—</td>
+<td>—</td>
+<td>License + wholesale AI</td>
+</tr>
+</tbody></table>
+<p>*Lovable&#39;s $25 and $50 tiers are both &quot;shared across unlimited users&quot; — per-workspace, not per-seat.</p>
+<hr>
+<h2>What actually matters this week</h2>
+<h3>1. The credit-opacity spectrum</h3>
+<p>How much is a &quot;credit&quot; worth? Depends who you ask.</p>
+<ul>
+<li><strong>v0 is the most transparent.</strong> They publish actual token prices: input $1-30/1M, output $5-150/1M across four model tiers (Pro / Max / Max Fast variants). You can do the math before you buy.</li>
+<li><strong>Replit is dollar-denominated.</strong> &quot;$25 of monthly credits&quot; on Core, &quot;$100 monthly credits&quot; on Pro. One credit = one dollar of compute. Clear.</li>
+<li><strong>Base44 counts messages.</strong> Free: 25 message credits/mo. Top tier: 1,200/mo. Plus a second currency — &quot;integration credits&quot; (100 → 50,000 across tiers).</li>
+<li><strong>Bolt counts tokens.</strong> Free: 300K/day, 1M/month cap. Pro: 10M/month, no daily cap.</li>
+<li><strong>Lovable just says &quot;credits.&quot;</strong> 100/month on both paid tiers. What&#39;s a credit? The pricing page doesn&#39;t say.</li>
+</ul>
+<p><strong>Why you care:</strong> If you&#39;re building against any of these, or evaluating which one to build <em>on</em>, the unit economics are wildly different. &quot;100 credits&quot; at Lovable and &quot;10M tokens&quot; at Bolt are not comparable without a translation layer. That&#39;s the gap.</p>
+<h3>2. Softgen&#39;s contrarian bet</h3>
+<blockquote>
+<p>&quot;Skip the $20-200/mo subscriptions. $33/yr license + wholesale AI at 30-50% less than other tools.&quot;</p>
+</blockquote>
+<p>That&#39;s not subtle. Softgen is betting that the category is overpriced and that buyers will do the math. $33/year works out to ~$2.75/mo for platform access, then you pay wholesale for AI usage on top.</p>
+<p>The risk for them: if &quot;wholesale AI&quot; still costs the user $15-20/mo in practice, the positioning collapses. The risk for everyone else: if it <em>doesn&#39;t</em>, $33/year resets the anchor.</p>
+<p>Watch this one.</p>
+<h3>3. Lovable&#39;s unlimited-seat pricing</h3>
+<p>Both of Lovable&#39;s paid tiers ($25/mo Pro, $50/mo Business) say <strong>&quot;shared across unlimited users.&quot;</strong></p>
+<p>Compare: Cursor Teams is $40/user/mo. Windsurf Teams is $40/user/mo. v0 Team is $30/user/mo. A 5-person team pays $150-200/mo elsewhere and $25-50/mo at Lovable.</p>
+<p>Either Lovable&#39;s credit pool is the real constraint (100/mo isn&#39;t much across a team), or they&#39;re buying market share hard. Probably both.</p>
+<h3>4. The $40/user team tier is a Schelling point</h3>
+<p>Cursor Teams: $40/user/mo. Windsurf Teams: $40/user/mo. Cursor Bugbot: $40/user/mo.</p>
+<p>When three SKUs from two competitors land at the same number, nobody&#39;s doing bottom-up cost modeling. They&#39;re pricing against each other.</p>
+<hr>
+<h2>Rebrands &amp; redirects</h2>
+<p>Two of our 14 targets redirected to new domains between targeting and scraping:</p>
+<ul>
+<li><strong>databutton.com → riff.ai</strong> — Databutton is now Riff. The new pricing page is JS-rendered and didn&#39;t yield clean text in the first pass; the free tier includes 10 credits. Will re-scrape with a headless browser next week.</li>
+<li><strong>srcbook.com → getmocha.com</strong> — Srcbook is now Mocha. Same JS-rendering issue. Title: &quot;Mocha Pricing: Affordable AI App Building Plans.&quot;</li>
+</ul>
+<p>Neither rebrand appears to have a press push yet. You heard it here.</p>
+<hr>
+<h2>Scrape health</h2>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Count</th>
+<th>Tools</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Clean data</td>
+<td>8</td>
+<td>v0, Bolt, Lovable, Replit, Cursor, Windsurf, Base44, Softgen</td>
+</tr>
+<tr>
+<td>JS-rendered (need headless)</td>
+<td>3</td>
+<td>Create.xyz, a0.dev, Mocha (née Srcbook)</td>
+</tr>
+<tr>
+<td>Rate-limited</td>
+<td>1</td>
+<td>Marblism (Vercel Security Checkpoint)</td>
+</tr>
+<tr>
+<td>Redirect, partial data</td>
+<td>1</td>
+<td>Riff (née Databutton)</td>
+</tr>
+<tr>
+<td>404</td>
+<td>1</td>
+<td>Tempo (pricing URL moved)</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Next week</h2>
+<ul>
+<li>Headless-browser pass on the 3 JS-rendered pages</li>
+<li>Second snapshot → first real diff (what changed in 7 days?)</li>
+<li>Add: Magic Patterns, Gamma, Builder.io, Onlook to the target list</li>
+</ul>
+<hr>
+<p><em>Builder Price Watch ships every Tuesday. One vertical, watched closely, with interpretation. No 260-tool dashboards. Just: here&#39;s what changed and here&#39;s what it means.</em></p>
+<p><strong>Subscribe → [payment link TBD]</strong></p>
+
+
+  </div>
+
+  <div class="cta-box">
+    <h3>Ships every Tuesday.</h3>
+    <p>For founders &amp; PMs building in — or against — the AI app-builder space.<br>
+       Five minutes of reading that saves you an afternoon of tab-flipping.</p>
+    <a class="cta" href="mailto:mkoen@anthropic.com?subject=Subscribe%20to%20Builder%20Price%20Watch&body=I%20want%20in.">Subscribe — $39/mo</a>
+    <span class="cta-sub">Reply to this email to get issue #1 free before paying.</span>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>Builder Price Watch · <a href="mailto:mkoen@anthropic.com">Contact</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
